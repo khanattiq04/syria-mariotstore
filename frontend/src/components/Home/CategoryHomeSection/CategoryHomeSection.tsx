@@ -17,10 +17,12 @@ interface CategoryHomeSectionProps {
     slug: string;
     posterUrl?: string | null;
     posterUrlAr?: string | null;
+    /** category image used when no home poster is set */
+    fallbackImage?: string | null;
     initialProducts?: any[];
 }
 
-const CategoryHomeSection = ({ title, slug, posterUrl, posterUrlAr, initialProducts = [] }: CategoryHomeSectionProps) => {
+const CategoryHomeSection = ({ title, slug, posterUrl, posterUrlAr, fallbackImage, initialProducts = [] }: CategoryHomeSectionProps) => {
     const locale = useLocale();
     const isRtl = locale === 'ar';
     const tCommon = useTranslations('common');
@@ -28,6 +30,7 @@ const CategoryHomeSection = ({ title, slug, posterUrl, posterUrlAr, initialProdu
     const [loading, setLoading] = useState(initialProducts.length === 0);
 
     const poster = (isRtl && posterUrlAr) ? posterUrlAr : posterUrl;
+    const showProductPoster = !poster;
 
     const [emblaRef, emblaApi] = useEmblaCarousel({
         loop: false,
@@ -84,15 +87,23 @@ const CategoryHomeSection = ({ title, slug, posterUrl, posterUrlAr, initialProdu
                 </div>
 
                 <div className={styles.sectionContent}>
-                    {poster && (
-                        <div className={styles.promoColumn}>
+                    <div className={styles.promoColumn}>
+                        {showProductPoster ? (
+                            <CategoryPromotionCard
+                                variant="product"
+                                title={title}
+                                image={fallbackImage || ''}
+                                link={`/shop?category=${slug}`}
+                                ctaLabel={isRtl ? 'تسوق الآن' : 'Shop now'}
+                            />
+                        ) : (
                             <CategoryPromotionCard
                                 title={title}
                                 image={poster}
                                 link={`/shop?category=${slug}`}
                             />
-                        </div>
-                    )}
+                        )}
+                    </div>
 
                     <div className={styles.sliderWrapper}>
                         <div className={styles.navButtons}>

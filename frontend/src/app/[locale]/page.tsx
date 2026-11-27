@@ -13,6 +13,7 @@ const TodayOffersShowcase = dynamic(() => import('@/components/Home/TodayOffersS
 const LimitedOffers = dynamic(() => import('@/components/Home/LimitedOffers/LimitedOffers'));
 const WeeklyDeals = dynamic(() => import('@/components/Home/WeeklyDeals/WeeklyDeals'));
 const CategoryHomeSection = dynamic(() => import('@/components/Home/CategoryHomeSection/CategoryHomeSection'));
+const CompanyHighlights = dynamic(() => import('@/components/Home/CompanyHighlights/CompanyHighlights'));
 const AboutSection = dynamic(() => import('@/components/Home/AboutSection/AboutSection'));
 const Footer = dynamic(() => import('@/components/Layout/Footer/Footer'));
 
@@ -86,6 +87,16 @@ async function getHomeData(locale: string) {
         if (todayOffers.length === 0) todayOffers = withImage(await getList('limit=12'));
         todayOffers = todayOffers.slice(0, 12);
 
+        // Real catalogue size for the "Mariot in numbers" band.
+        let productCount = 0;
+        try {
+            const res = await fetch(`${API_BASE_URL_SERVER}/products?limit=1`, { next: { revalidate: 3600 } });
+            const json = await res.json();
+            productCount = Number(json?.total) || 0;
+        } catch {
+            productCount = 0;
+        }
+
         // Dynamic home sections: every active main category gets a product slider.
         // Categories flagged "Show on Home Page" in admin come first; empty categories are skipped.
         // Categories kept off the homepage sliders (still available in menus/shop).
@@ -95,6 +106,7 @@ async function getHomeData(locale: string) {
             'parts-accessories',
             'food-holding-and-warming-line',
             'commercial-ovens',
+            'dishwashing-equipment',
         ];
         const homeCategories = mainCategories.filter((c: any) => !HIDDEN_HOME_SECTIONS.includes(c.slug));
         const orderedCategories = [
@@ -117,6 +129,7 @@ async function getHomeData(locale: string) {
                     title: isRtl && c.name_ar ? c.name_ar : c.name,
                     posterUrl: c.home_poster_url || null,
                     posterUrlAr: c.home_poster_url_ar || null,
+                    fallbackImage: (isRtl && c.image_url_ar) || c.image_url || null,
                     products
                 };
             })
@@ -131,12 +144,13 @@ async function getHomeData(locale: string) {
             homeSections,
             todayOffers,
             todayIsOffers,
+            productCount,
             categories: mainCategories,
             brands: allBrands
         };
     } catch (e) {
         console.error("Home server fetch failed", e);
-        return { heroSlides: [], heroPosters: [], limitedProducts: [], weeklyProducts: [], homeSections: [], todayOffers: [], todayIsOffers: false, categories: [], brands: [] };
+        return { heroSlides: [], heroPosters: [], limitedProducts: [], weeklyProducts: [], homeSections: [], todayOffers: [], todayIsOffers: false, productCount: 0, categories: [], brands: [] };
     }
 }
 
@@ -204,10 +218,12 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
                         slug={section.slug}
                         posterUrl={section.posterUrl}
                         posterUrlAr={section.posterUrlAr}
+                        fallbackImage={section.fallbackImage}
                         initialProducts={section.products}
                     />
                 </Reveal>
             ))}
+            <CompanyHighlights productCount={data.productCount} brandCount={data.brands.length} />
             <Reveal key="reveal-about"><AboutSection /></Reveal>
             <Footer />
         </main>

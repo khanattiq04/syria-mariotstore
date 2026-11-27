@@ -175,19 +175,104 @@
 
 /* ===== Modern refresh ===== */
 .aboutSection {
-    padding: 56px 0;
+    padding: 64px 0 56px;
+    background: #fff;
+    border-top: 1px solid var(--line-soft, #eef2f6);
+}
+
+.container {
+    max-width: 1400px;
+    padding: 0 clamp(16px, 4vw, 60px);
+}
+
+.mainContent {
+    align-items: center;
+    margin-bottom: 48px;
 }
 
 .title {
     font-style: normal;
     color: var(--ink, #0f172a);
     letter-spacing: -.03em;
+    font-size: clamp(28px, 3vw, 38px);
+    margin-bottom: 22px;
 }
 
 .description {
     color: var(--muted, #64748b);
+    font-size: 15.5px;
+}
+
+.iconBox {
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(420px 260px at 90% 0%, rgba(22, 161, 219, .45), transparent 70%),
+        radial-gradient(360px 240px at 0% 100%, rgba(91, 179, 119, .25), transparent 70%),
+        #0f172a;
+}
+
+.iconBox::before {
+    content: '';
+    position: absolute;
+    inset: 22px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    pointer-events: none;
+}
+
+/* logo sits on a white tile so it reads cleanly on the dark panel */
+.iconBoxLogo {
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-sizing: content-box;
+}
+
+.trustBadges {
+    gap: 18px;
+}
+
+.badge {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--surface, #f6f8fb);
+    border: 1px solid var(--line, #e2e8f0);
+    color: var(--ink, #0f172a);
+    box-shadow: none;
+}
+
+.badgeText {
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.badgeIcon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--brand, #16a1db);
+    color: #fff;
+}
+
+@media (hover: hover) {
+    .iconBox:hover {
+        transform: none;
+    }
+
+    .badge:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: var(--brand-100, #cdeefa);
+    }
 }
 
 @media (max-width: 768px) {
-    .aboutSection { padding: 32px 0; }
+    .aboutSection { padding: 40px 0 32px; }
 }

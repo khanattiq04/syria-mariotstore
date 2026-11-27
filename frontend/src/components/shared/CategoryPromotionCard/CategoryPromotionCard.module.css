@@ -100,3 +100,144 @@
         /* Hide for all mobile devices */
     }
 }
+
+/* ===== Product-variant poster (category has no lifestyle poster) ===== */
+.productCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 280px;
+    min-height: 100%;
+    margin-inline-end: 24px;
+    flex-shrink: 0;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 22px;
+    text-decoration: none;
+    color: #fff;
+    background:
+        radial-gradient(120% 70% at 50% 0%, rgba(86, 207, 225, .35) 0%, transparent 60%),
+        linear-gradient(165deg, #16a1db 0%, #0b6f9b 42%, #0f172a 100%);
+    box-shadow: 0 18px 40px -24px rgba(11, 111, 155, .9);
+    transition: box-shadow .4s, transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.productGlow {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 65%);
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.productRing {
+    position: absolute;
+    right: -46px;
+    top: -46px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 18px solid rgba(255, 255, 255, .08);
+    z-index: -1;
+}
+
+.productImageBox {
+    position: absolute;
+    inset: 22px 18px 140px;
+}
+
+.productImage {
+    object-fit: contain;
+    filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .35));
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.productText {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 0 22px 26px;
+    text-align: center;
+}
+
+.productTitle {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+}
+
+[dir="rtl"] .productTitle {
+    text-transform: none;
+}
+
+.productCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .28);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color .3s, color .3s;
+}
+
+.productCtaIcon {
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+[dir="rtl"] .productCtaIcon {
+    transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+    .productCard:hover {
+        box-shadow: 0 26px 50px -22px rgba(11, 111, 155, .95);
+    }
+
+    .productCard:hover .productImage {
+        transform: translateY(-6px) scale(1.05);
+    }
+
+    .productCard:hover .productGlow {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .productCard:hover .productCta {
+        background: #fff;
+        color: #0b6f9b;
+    }
+
+    .productCard:hover .productCtaIcon {
+        transform: translateX(3px);
+    }
+
+    [dir="rtl"] .productCard:hover .productCtaIcon {
+        transform: scaleX(-1) translateX(3px);
+    }
+}
+
+@media (max-width: 1024px) {
+    .productCard {
+        width: 240px;
+    }
+}
+
+@media (max-width: 768px) {
+    .productCard {
+        display: none;
+    }
+}

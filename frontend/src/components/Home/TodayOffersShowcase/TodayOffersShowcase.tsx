@@ -14,10 +14,9 @@ import { stripHtml } from '@/utils/formatters';
 import CurrencyPrice from '@/components/shared/CurrencyPrice/CurrencyPrice';
 import styles from './TodayOffersShowcase.module.css';
 
-/* Showcase-style "Today's Offers" section: dark cards with a coloured glow stage,
-   a price tab, floating decorations and a spec column. Accent colours rotate. */
+/* Showcase-style "Today's Offers" section: white cards with a brand-coloured border, a product
+   stage, a price tab and a spec column. */
 
-const ACCENTS = ['teal', 'red', 'green'] as const;
 
 type Spec = { label: string; value: string };
 
@@ -36,25 +35,12 @@ const parseSpecs = (raw: unknown): Spec[] => {
         .filter((s): s is Spec => !!s && !!s.label && !!s.value);
 };
 
-const Squiggle = ({ className }: { className: string }) => (
-    <svg className={className} viewBox="0 0 120 30" fill="none" aria-hidden="true">
-        <path d="M4 18c10-14 20-14 30 0s20 14 30 0 20-14 30 0 14 10 22 4" strokeWidth="9" strokeLinecap="round" />
-    </svg>
-);
-
-const Ring = ({ className }: { className: string }) => (
-    <svg className={className} viewBox="0 0 60 60" fill="none" aria-hidden="true">
-        <path d="M48 16A24 24 0 1 1 22 7" strokeWidth="9" strokeLinecap="round" />
-    </svg>
-);
-
 interface CardProps {
     product: any;
-    accent: (typeof ACCENTS)[number];
     isRtl: boolean;
 }
 
-const OfferCard = ({ product, accent, isRtl }: CardProps) => {
+const OfferCard = ({ product, isRtl }: CardProps) => {
     const { addToCart } = useCartActions();
     const countdown = useCountdownTimer(product?.offer_end);
 
@@ -107,14 +93,10 @@ const OfferCard = ({ product, accent, isRtl }: CardProps) => {
     };
 
     return (
-        <article className={`${styles.card} ${styles[accent]}`}>
+        <article className={styles.card}>
             {/* ----- stage ----- */}
             <Link href={href} className={styles.stage} aria-label={name}>
                 <span className={styles.glow} />
-                <Squiggle className={`${styles.deco} ${styles.squiggleA}`} />
-                <Squiggle className={`${styles.deco} ${styles.squiggleB}`} />
-                <Ring className={`${styles.deco} ${styles.ringA}`} />
-                <Ring className={`${styles.deco} ${styles.ringB}`} />
 
                 <span className={styles.plate}>
                     {image && (
@@ -245,9 +227,9 @@ export default function TodayOffersShowcase({ products, isOffers }: TodayOffersS
 
                 <div className={styles.viewport} ref={emblaRef} data-anim="card">
                     <div className={styles.track}>
-                        {products.map((p, i) => (
+                        {products.map((p) => (
                             <div className={styles.slide} key={p.id}>
-                                <OfferCard product={p} accent={ACCENTS[i % ACCENTS.length]} isRtl={isRtl} />
+                                <OfferCard product={p} isRtl={isRtl} />
                             </div>
                         ))}
                     </div>
