@@ -16,6 +16,38 @@ interface AuthFormProps {
     type: 'signin' | 'signup';
 }
 
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
+
+/* Rendered only when a Google client ID is configured, so useGoogleLogin
+   never runs without its provider or with an empty client_id. */
+const GoogleSignInButton = ({
+    onToken,
+    onError,
+    label,
+}: {
+    onToken: (accessToken: string) => void;
+    onError: () => void;
+    label: string;
+}) => {
+    const startGoogleLogin = useGoogleLogin({
+        flow: 'implicit',
+        prompt: 'select_account',
+        onSuccess: (tokenResponse) => onToken(tokenResponse.access_token),
+        onError,
+    });
+
+    return (
+        <button className={styles.googleBtn} type="button" onClick={() => startGoogleLogin()}>
+            <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+                className={styles.googleIcon}
+            />
+            <span>{label}</span>
+        </button>
+    );
+};
+
 const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState('');
@@ -74,12 +106,9 @@ const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
         }
     };
 
-    const googleLoginHandler = useGoogleLogin({
-        flow: 'implicit',
-        prompt: 'select_account',
-        onSuccess: async (tokenResponse) => {
+    const handleGoogleToken = async (accessToken: string) => {
             try {
-                await googleLogin(tokenResponse.access_token, redirectTo);
+                await googleLogin(accessToken, redirectTo);
                 showNotification(t('googleSuccess'), 'success', { title: 'Google Login' });
                 // Any awarded bonus surfaces automatically via the Header reward toast.
             } catch (err: any) {
@@ -92,12 +121,12 @@ const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
                     showNotification(t('googleError'), 'error', { title: 'Google Login' });
                 }
             }
-        },
-        onError: () => {
-            console.error('Login Failed');
-            setFormError(t('googleError'));
-        }
-    });
+    };
+
+    const handleGoogleError = () => {
+        console.error('Login Failed');
+        setFormError(t('googleError'));
+    };
 
     return (
         <div className={styles.authPage}>
@@ -242,18 +271,19 @@ const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
                         </button>
                     </form>
 
-                    <div className={styles.divider}>
-                        <span className={styles.dividerText}>{tAuth('orContinueWith')}</span>
-                    </div>
+                    {GOOGLE_CLIENT_ID && (
+                        <>
+                            <div className={styles.divider}>
+                                <span className={styles.dividerText}>{tAuth('orContinueWith')}</span>
+                            </div>
 
-                    <button className={styles.googleBtn} type="button" onClick={() => googleLoginHandler()}>
-                        <img
-                            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-                            alt="Google"
-                            className={styles.googleIcon}
-                        />
-                        <span>{tAuth('signInWithGoogle')}</span>
-                    </button>
+                            <GoogleSignInButton
+                                onToken={handleGoogleToken}
+                                onError={handleGoogleError}
+                                label={tAuth('signInWithGoogle')}
+                            />
+                        </>
+                    )}
                 </div>
             </div>
 

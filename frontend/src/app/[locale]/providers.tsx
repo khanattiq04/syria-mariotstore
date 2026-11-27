@@ -8,20 +8,29 @@ import { NotificationProvider } from '@/context/NotificationContext';
 import { WishlistProvider } from '@/context/WishlistContext';
 import { LoginPromptProvider } from '@/context/LoginPromptContext';
 
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
+
 export default function Providers({ children }: { children: React.ReactNode }) {
+    const app = (
+        <AuthProvider>
+            <LoginPromptProvider>
+                <CartProvider>
+                    <WishlistProvider>
+                        {children}
+                    </WishlistProvider>
+                </CartProvider>
+            </LoginPromptProvider>
+        </AuthProvider>
+    );
+
     return (
         <NotificationProvider>
-            <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ''}>
-                <AuthProvider>
-                    <LoginPromptProvider>
-                        <CartProvider>
-                            <WishlistProvider>
-                                {children}
-                            </WishlistProvider>
-                        </CartProvider>
-                    </LoginPromptProvider>
-                </AuthProvider>
-            </GoogleOAuthProvider>
+            {/* Google Sign-In is only enabled when a client ID is configured */}
+            {GOOGLE_CLIENT_ID ? (
+                <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>{app}</GoogleOAuthProvider>
+            ) : (
+                app
+            )}
         </NotificationProvider>
     );
 }

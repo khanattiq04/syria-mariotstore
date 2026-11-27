@@ -153,7 +153,10 @@ const nextConfig = {
                     },
                     {
                         key: 'Referrer-Policy',
-                        value: 'origin-when-cross-origin'
+                        // same-origin: never send our page URL to other servers. Images hosted on
+                        // api.mariotstore.com sit behind hotlink protection that rejects requests
+                        // carrying another site's Referer, which hid the brand logos.
+                        value: 'same-origin'
                     },
                     {
                         key: 'Strict-Transport-Security',
@@ -176,7 +179,7 @@ const nextConfig = {
                     },
                     {
                         key: 'Permissions-Policy',
-                        value: 'camera=(), microphone=(), geolocation=(self), interest-cohort=()'
+                        value: 'camera=(), microphone=(), geolocation=(self)'
                     }
                 ]
             }
