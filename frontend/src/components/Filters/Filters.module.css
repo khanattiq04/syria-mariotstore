@@ -1,0 +1,476 @@
+.sidebar {
+    width: 280px;
+    background: white;
+    border-radius: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    align-self: flex-start;
+    height: fit-content;
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+    }
+}
+
+.filterHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px;
+    background: #fff;
+    border-bottom: 1px solid #efefef;
+}
+
+.filterTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #444;
+}
+
+.filterHeader h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resetBtn {
+    background: none;
+    border: none;
+    color: #444;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+@media (hover: hover) {
+
+    .resetBtn:hover {
+        color: #e31e24;
+    }
+}
+
+.filterSection {
+    border-bottom: 1px solid #efefef;
+}
+
+.filterSection:last-child {
+    border-bottom: none;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 18px 20px;
+    transition: background 0.2s;
+}
+
+@media (hover: hover) {
+
+    .sectionHeader:hover {
+        background: #fdfdfd;
+    }
+}
+
+.sectionHeader h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rotateIcon {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+    color: #444;
+}
+
+.collapsedIcon {
+    transform: rotate(0deg);
+    transition: transform 0.3s ease;
+    color: #888;
+}
+
+.sectionContent {
+    padding: 5px 20px 20px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.sectionContent::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sectionContent::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.sectionContent::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.sectionContent::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+    transition: color 0.2s;
+    width: 100%;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.checkboxLabel span:not(.countBadge) {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+    min-width: 0;
+}
+
+.checkboxLabel span span:not(.countBadge) {
+    flex: 1;
+    overflow-wrap: break-word;
+}
+
+@media (hover: hover) {
+
+    .checkboxLabel:hover {
+        color: #e31e24;
+    }
+}
+
+.checkboxLabel input {
+    width: 16px;
+    height: 16px;
+    accent-color: #16a1db;
+    cursor: pointer;
+}
+
+.priceInputs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.priceField {
+    flex: 1;
+}
+
+.priceField span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.priceField input {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #444;
+    outline: none;
+}
+
+.priceField input:focus {
+    border-color: #337c7f;
+}
+
+.sliderContainer {
+    position: relative;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    margin: 15px 0 10px;
+}
+
+.sliderBase {
+    position: absolute;
+    height: 4px;
+    width: 100%;
+    background: #eef2f6;
+    border-radius: 10px;
+}
+
+.sliderProgress {
+    position: absolute;
+    height: 4px;
+    background: #118c7d;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.rangeInput {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+    z-index: 2;
+    margin: 0;
+    outline: none;
+}
+
+.rangeInput::-webkit-slider-thumb {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #118c7d;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-appearance: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s ease;
+}
+
+.rangeInput::-moz-range-thumb {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #118c7d;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rangeInput::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+
+.countBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 99px;
+    padding: 1px 7px;
+    margin-inline-start: 6px;
+}
+
+.emptyMsg {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 4px 0;
+}
+
+.catTreeContent {
+    gap: 2px;
+    max-height: 420px;
+}
+
+.catTreeDivider {
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+    padding: 8px 0 2px;
+    letter-spacing: 0.2px;
+}
+
+.catTreeAllLabel {
+    padding: 3px 0;
+    font-size: 12.5px;
+    color: #555;
+}
+
+.brandGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 5px 0;
+}
+
+.brandLogoCard {
+    border: 1px solid #eaedf2;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (hover: hover) {
+    .brandLogoCard:hover {
+        background: #f1f5f9;
+        transform: scale(1.02);
+    }
+}
+
+.brandLogoCardActive {
+    background: #f8fafc;
+    border-color: #337c7f !important;
+    box-shadow: 0 0 0 1px #337c7f;
+}
+
+.brandLogoCardActive::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    inset-inline-end: 4px;
+    width: 6px;
+    height: 6px;
+    background: #337c7f;
+    border-radius: 50%;
+}
+
+.brandLogoImg {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: scale(1.1);
+}
+
+.brandLogoFallback {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-align: center;
+    word-break: break-word;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+    .brandGrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 5px 0;
+    }
+
+    .brandLogoCard {
+        height: 45px;
+        padding: 2px;
+        border-radius: 4px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .brandLogoFallback {
+        font-size: 9px;
+    }
+}
+
+/* ===== Modern refresh ===== */
+@media (min-width: 1025px) {
+    .sidebar {
+        border-radius: var(--radius, 16px);
+        border: 1px solid var(--line, #e2e8f0);
+        box-shadow: var(--shadow-xs);
+    }
+}
+
+.filterHeader {
+    border-bottom-color: var(--line-soft, #eef2f6);
+}
+
+.filterHeader h2 {
+    color: var(--ink, #0f172a);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .08em;
+}
+
+.filterSection {
+    border-bottom-color: var(--line-soft, #eef2f6);
+}
+
+.sectionHeader h3 {
+    color: var(--ink-2, #1e293b);
+    letter-spacing: .04em;
+}
+
+.checkboxLabel input {
+    accent-color: var(--brand, #16a1db);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.resetBtn {
+    text-decoration: none;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--brand-50, #e8f6fc);
+    color: var(--brand-700, #0b6f9b);
+    transition: background .25s, color .25s;
+}
+
+.brandLogoCard {
+    border-color: var(--line, #e2e8f0);
+    box-shadow: var(--shadow-xs);
+}
+
+.brandLogoCardActive {
+    border-color: var(--brand, #16a1db) !important;
+    box-shadow: 0 0 0 2px var(--brand-100, #cdeefa);
+    background: var(--brand-50, #e8f6fc);
+}
+
+.countBadge {
+    background: var(--brand-50, #e8f6fc);
+    color: var(--brand-700, #0b6f9b);
+}
+
+@media (hover: hover) {
+    .resetBtn:hover {
+        background: var(--brand, #16a1db);
+        color: #fff;
+    }
+
+    .checkboxLabel:hover {
+        color: var(--brand-700, #0b6f9b);
+    }
+
+    .brandLogoCard:hover {
+        border-color: var(--brand-100, #cdeefa);
+        transform: translateY(-2px);
+    }
+}

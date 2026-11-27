@@ -1,0 +1,556 @@
+/* ===== Today's Offers — showcase cards ===== */
+.section {
+    padding: 36px 0 28px;
+}
+
+.container {
+    width: auto;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 60px);
+}
+
+/* ----- header ----- */
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5a4e, #e31e24);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 10px 0 4px;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    color: var(--ink, #0f172a);
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted, #64748b);
+    font-size: 15px;
+}
+
+.viewAll {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--ink, #0f172a);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color .25s;
+}
+
+.viewAll:hover {
+    background: var(--brand, #16a1db);
+}
+
+/* ----- slider ----- */
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.arrows {
+    display: flex;
+    gap: 8px;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink, #0f172a);
+    border: 1px solid var(--line, #e2e8f0);
+    box-shadow: var(--shadow-xs);
+    cursor: pointer;
+    transition: background-color .25s, color .25s, border-color .25s;
+}
+
+.arrow:hover {
+    background: var(--brand, #16a1db);
+    border-color: var(--brand, #16a1db);
+    color: #fff;
+}
+
+.viewport {
+    --gap: clamp(16px, 2vw, 28px);
+    overflow: hidden;
+    /* room for the hover lift and shadow */
+    padding: 14px 0 34px;
+    margin: -14px 0 -34px;
+}
+
+.track {
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+    margin-inline-start: calc(var(--gap) * -1);
+}
+
+.slide {
+    flex: 0 0 33.3333%;
+    min-width: 0;
+    padding-inline-start: var(--gap);
+    display: flex;
+}
+
+.slide > .card {
+    width: 100%;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 26px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: width .35s var(--ease, ease), background-color .35s;
+}
+
+.dotActive {
+    width: 28px;
+    background: var(--brand, #16a1db);
+}
+
+/* ----- accent palettes ----- */
+.teal {
+    --a1: #0e8cc2;
+    --a2: #2bb8ee;
+    --a-glow: rgba(22, 161, 219, .85);
+}
+
+.red {
+    --a1: #c8161c;
+    --a2: #ff4a4f;
+    --a-glow: rgba(227, 30, 36, .75);
+}
+
+.green {
+    --a1: #3f9a5e;
+    --a2: #6fd08f;
+    --a-glow: rgba(91, 179, 119, .8);
+}
+
+/* ----- card ----- */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0f172a;
+    color: #fff;
+    box-shadow: 0 26px 50px -28px rgba(15, 23, 42, .65);
+    transition: transform .4s var(--ease, ease), box-shadow .4s;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 36px 60px -30px var(--a-glow);
+    }
+
+    .card:hover .plate {
+        transform: scale(1.04);
+    }
+
+    .card:hover .glow {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+/* ----- stage (top half) ----- */
+.stage {
+    position: relative;
+    display: block;
+    height: 330px;
+    overflow: hidden;
+    background: radial-gradient(120% 100% at 50% 0%, #1e293b 0%, #0f172a 70%);
+}
+
+.glow {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--a-glow) 0%, transparent 65%);
+    opacity: .85;
+    transform: translate(-50%, -50%);
+    transition: opacity .5s, transform .6s var(--ease, ease);
+    pointer-events: none;
+}
+
+/* white disc so white-background product photos look intentional on the dark card */
+.plate {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 244px;
+    height: 244px;
+    margin: -122px 0 0 -122px;
+    border-radius: 50%;
+    background: #fff;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 6px rgba(255, 255, 255, .08),
+        0 0 0 14px rgba(255, 255, 255, .04),
+        0 24px 40px -12px rgba(0, 0, 0, .55);
+    transition: transform .5s var(--ease, ease);
+    z-index: 2;
+}
+
+.productImg {
+    object-fit: contain;
+    padding: 18px;
+}
+
+/* ----- floating decorations ----- */
+.deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+}
+
+.squiggleA,
+.squiggleB {
+    width: 96px;
+    stroke: var(--a2);
+    animation: tos-drift 6s ease-in-out infinite;
+}
+
+.squiggleA {
+    left: -14px;
+    top: 66px;
+}
+
+.squiggleB {
+    right: -10px;
+    bottom: 34px;
+    animation-delay: -3s;
+}
+
+.ringA,
+.ringB {
+    width: 48px;
+    stroke: #334155;
+    animation: tos-spin 14s linear infinite;
+}
+
+.ringA {
+    right: 34px;
+    top: 92px;
+}
+
+.ringB {
+    left: 34px;
+    bottom: 30px;
+    width: 40px;
+    animation-direction: reverse;
+}
+
+@keyframes tos-drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-8px) rotate(-4deg); }
+}
+
+@keyframes tos-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ----- countdown ----- */
+.timer {
+    position: absolute;
+    top: 16px;
+    inset-inline-start: 16px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .45);
+    border: 1px solid rgba(255, 255, 255, .14);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ----- price tab ----- */
+.priceTab {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 26px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 96px;
+    padding: 10px 16px 11px;
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(135deg, var(--a1), var(--a2));
+    box-shadow: 0 10px 22px -10px var(--a-glow);
+}
+
+.priceNow {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+}
+
+.priceOld {
+    font-size: 11.5px;
+    opacity: .8;
+    text-decoration: line-through;
+    white-space: nowrap;
+}
+
+.off {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .22);
+}
+
+/* ----- info panel (bottom half) ----- */
+.panel {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: -26px;
+    padding: 26px 24px 24px;
+    border-radius: 26px 26px 0 0;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 40%, #0f172a 100%);
+}
+
+.cols {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) 2px minmax(0, 1fr);
+    gap: 18px;
+}
+
+.left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.name {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    color: #fff;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color .25s;
+}
+
+.name:hover {
+    color: var(--a2);
+}
+
+[dir="rtl"] .name {
+    text-transform: none;
+}
+
+.desc {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .78);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.stars {
+    display: flex;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.starOn {
+    color: var(--a2);
+    fill: var(--a2);
+}
+
+.starOff {
+    color: #64748b;
+    fill: #64748b;
+}
+
+.divider {
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--a1), var(--a2));
+}
+
+.specs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+}
+
+.specs li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.specLabel {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--a2);
+}
+
+.specValue {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, .85);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+/* ----- CTA ----- */
+.cta {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 12px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--a1), var(--a2));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: filter .25s, transform .25s var(--ease, ease);
+}
+
+.cta:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.cta:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+.cta:disabled {
+    background: #334155;
+    color: rgba(255, 255, 255, .6);
+    cursor: not-allowed;
+}
+
+/* ----- responsive ----- */
+@media (max-width: 1100px) {
+    .slide {
+        flex-basis: 50%;
+    }
+
+    .cols {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .divider {
+        width: 100%;
+        height: 2px;
+    }
+}
+
+@media (max-width: 860px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stage {
+        height: 290px;
+    }
+
+    .plate {
+        width: 210px;
+        height: 210px;
+        margin: -105px 0 0 -105px;
+    }
+
+    .slide {
+        flex-basis: 50%;
+    }
+}
+
+@media (max-width: 640px) {
+    .slide {
+        flex-basis: 86%;
+    }
+
+    .arrows {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deco {
+        animation: none;
+    }
+}

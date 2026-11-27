@@ -1,0 +1,527 @@
+/* ===== Hero — card-morph slider (mariot-group.com style) ===== */
+.hero {
+    --red: #e31e24;
+    --blue: #16a1db;
+    --blue-2: #56cfe1;
+    --ink: #05080f;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --morph: cubic-bezier(.77, 0, .18, 1);
+    --t: 1s;
+
+    /* card geometry */
+    --cw: clamp(150px, 12.5vw, 200px);
+    --ch: calc(var(--cw) * 1.42);
+    --gap: clamp(14px, 1.4vw, 22px);
+    --cards-bottom: 128px;
+    /* cards hug the right edge of the screen */
+    --edge: clamp(20px, 4vw, 60px);
+    --kmax: 3;                                   /* max cards shown at this width */
+    --kv: min(var(--k, 3), var(--kmax));         /* cards actually shown */
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    height: clamp(620px, 86svh, 920px);
+    background: var(--ink);
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 60px);
+}
+
+/* ---------- slides ---------- */
+.items {
+    position: absolute;
+    inset: 0;
+}
+
+.item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0;
+    background: #0c1220;
+    transition:
+        left var(--t) var(--morph),
+        top var(--t) var(--morph),
+        width var(--t) var(--morph),
+        height var(--t) var(--morph),
+        border-radius var(--t) var(--morph),
+        opacity .6s ease,
+        box-shadow .6s ease,
+        transform .5s var(--ease);
+}
+
+.img {
+    object-fit: cover;
+    user-select: none;
+    transition: transform 7s ease-out;
+}
+
+/* previous slide (sits under the active one while it grows) */
+.p0 { z-index: 1; }
+
+/* active slide */
+.p1 { z-index: 2; }
+.p1 .img { animation: kenburns 9s ease-out both; }
+
+/* waiting cards */
+.p2, .p3, .p4, .p5 {
+    z-index: 3;
+    cursor: pointer;
+    left: calc(100% - var(--edge) - (var(--kv) - var(--i)) * var(--cw) - (var(--kv) - 1 - var(--i)) * var(--gap));
+    top: calc(100% - var(--cards-bottom) - var(--ch));
+    width: var(--cw);
+    height: var(--ch);
+    border-radius: 22px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .14);
+}
+
+.p2:hover, .p3:hover, .p4:hover, .p5:hover,
+.p2:focus-visible, .p3:focus-visible, .p4:focus-visible, .p5:focus-visible {
+    transform: translateY(-12px);
+    box-shadow: 0 40px 70px -20px rgba(0, 0, 0, .85), 0 0 0 2px var(--red);
+    outline: none;
+}
+
+.p2:hover .img, .p3:hover .img, .p4:hover .img, .p5:hover .img {
+    transform: scale(1.08);
+    transition-duration: .8s;
+}
+
+/* parked off-stage, just after the last card */
+.p6 {
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    left: calc(100% - var(--edge) + var(--gap));
+    top: calc(100% - var(--cards-bottom) - var(--ch));
+    width: var(--cw);
+    height: var(--ch);
+    border-radius: 22px;
+}
+
+/* a full-size slide jumping straight into a card slot: hide it and skip the morph */
+.snap {
+    opacity: 0 !important;
+    transition: none !important;
+}
+
+/* RTL: mirror the card rail */
+.hero[data-rtl='true'] .p2,
+.hero[data-rtl='true'] .p3,
+.hero[data-rtl='true'] .p4,
+.hero[data-rtl='true'] .p5 {
+    left: calc(var(--edge) + (var(--kv) - 1 - var(--i)) * (var(--cw) + var(--gap)));
+}
+
+.hero[data-rtl='true'] .p6 {
+    left: calc(var(--edge) - var(--cw) - var(--gap));
+}
+
+/* hide cards beyond what fits at this width */
+@media (min-width: 1700px) {
+    .hero { --kmax: 4; }
+}
+
+@media (max-width: 1700px) and (min-width: 861px) {
+    .p5 { opacity: 0; pointer-events: none; }
+}
+
+@media (max-width: 1100px) and (min-width: 861px) {
+    .hero { --kmax: 2; }
+    .p4 { opacity: 0; pointer-events: none; }
+}
+
+/* ---------- shading ---------- */
+.shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.shade::before,
+.shade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transition: opacity .8s;
+}
+
+.shade::before {
+    background:
+        linear-gradient(90deg, rgba(5, 8, 15, .92) 0%, rgba(5, 8, 15, .72) 38%, rgba(5, 8, 15, .2) 70%, rgba(5, 8, 15, .35) 100%),
+        linear-gradient(180deg, transparent 62%, rgba(5, 8, 15, .9) 100%),
+        linear-gradient(180deg, rgba(5, 8, 15, .55) 0%, transparent 22%);
+}
+
+.hero[data-rtl='true'] .shade::before {
+    background:
+        linear-gradient(270deg, rgba(5, 8, 15, .92) 0%, rgba(5, 8, 15, .72) 38%, rgba(5, 8, 15, .2) 70%, rgba(5, 8, 15, .35) 100%),
+        linear-gradient(180deg, transparent 62%, rgba(5, 8, 15, .9) 100%),
+        linear-gradient(180deg, rgba(5, 8, 15, .55) 0%, transparent 22%);
+}
+
+.shade::after {
+    opacity: 0;
+    background: linear-gradient(180deg, transparent 25%, rgba(5, 8, 15, .25) 50%, rgba(5, 8, 15, .92) 100%);
+}
+
+.p2 .shade::before, .p3 .shade::before, .p4 .shade::before, .p5 .shade::before, .p6 .shade::before { opacity: 0; }
+.p2 .shade::after, .p3 .shade::after, .p4 .shade::after, .p5 .shade::after, .p6 .shade::after { opacity: 1; }
+
+/* ---------- card label ---------- */
+.cardLabel {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    gap: 2px;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .4s ease, transform .5s var(--ease);
+}
+
+.cardLabel::before {
+    content: '';
+    width: 22px;
+    height: 2px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+}
+
+.cardLabel small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .75;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cardLabel strong {
+    font-size: clamp(14px, 1.15vw, 17px);
+    font-weight: 800;
+    line-height: 1.15;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.p2 .cardLabel, .p3 .cardLabel, .p4 .cardLabel, .p5 .cardLabel {
+    opacity: 1;
+    transform: none;
+    transition-delay: .55s;
+}
+
+/* ---------- copy ---------- */
+.content {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    padding: 60px 0 150px;
+    pointer-events: none;
+}
+
+.copy {
+    max-width: min(600px, 48%);
+    pointer-events: auto;
+}
+
+.eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.tag {
+    background: var(--red);
+    border-radius: 100px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.place {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .8);
+}
+
+.place svg { color: var(--blue-2); }
+
+.title {
+    font-size: clamp(36px, min(5.2vw, 8.4vh), 76px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    color: #fff;
+    margin: 0;
+}
+
+.hero[data-rtl='true'] .title { letter-spacing: 0; line-height: 1.25; }
+
+.line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: .08em;
+    margin-bottom: -.08em;
+}
+
+.line > span { display: inline-block; }
+
+.accent {
+    background: linear-gradient(100deg, #ffb36b 0%, #ff4a3d 35%, #56cfe1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.text {
+    max-width: 520px;
+    margin-top: 24px;
+    font-size: clamp(16px, 1.25vw, 18.5px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .8);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 26px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    transition: background .3s, border-color .3s, transform .3s var(--ease), box-shadow .3s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btnPrimary {
+    background: var(--red);
+    border: 1px solid var(--red);
+}
+
+.btnPrimary:hover { box-shadow: 0 14px 30px -10px rgba(227, 30, 36, .7); }
+
+.btnGhost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .25);
+}
+
+.btnGhost:hover {
+    background: rgba(255, 255, 255, .08);
+    border-color: rgba(255, 255, 255, .5);
+}
+
+.hero[data-rtl='true'] .btnPrimary svg { transform: scaleX(-1); }
+
+/* ---------- controls ---------- */
+.controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    z-index: 6;
+}
+
+.controlsRow {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .3);
+    background: rgba(5, 8, 15, .35);
+    color: #fff;
+    cursor: pointer;
+    transition: background .35s, border-color .35s, transform .35s var(--ease);
+}
+
+.arrow:hover {
+    background: var(--red);
+    border-color: var(--red);
+    transform: scale(1.08);
+}
+
+.arrow:active { transform: scale(.94); }
+
+.progress {
+    flex: 0 1 260px;
+    height: 3px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .2);
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--blue-2));
+    transform-origin: 0 center;
+    animation: progress linear forwards;
+}
+
+.hero[data-rtl='true'] .progress span { transform-origin: 100% center; }
+
+.count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.countNow {
+    position: relative;
+    display: inline-block;
+    width: 1.3em;
+    height: 1.15em;
+    overflow: hidden;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.countNow b {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.countTotal {
+    font-size: 14px;
+    color: rgba(255, 255, 255, .6);
+}
+
+.wa {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255, 255, 255, .3);
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .85);
+    text-decoration: none;
+    transition: color .3s, border-color .3s;
+}
+
+.wa:hover {
+    color: #fff;
+    border-color: var(--red);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+}
+
+@keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+    .copy { max-width: min(560px, 50%); }
+    .wa { display: none; }
+}
+
+@media (max-width: 860px) {
+    .hero {
+        --cw: 118px;
+        --gap: 12px;
+        --cards-bottom: 104px;
+        --edge: 16px;
+        height: auto;
+        min-height: 720px;
+    }
+
+    .content {
+        align-items: flex-start;
+        padding: 56px 0 0;
+    }
+
+    .copy { max-width: 100%; }
+    .title { font-size: clamp(32px, 9vw, 52px); }
+    .text { margin-top: 16px; font-size: 15.5px; }
+    .actions { margin-top: 22px; }
+    .btn { height: 46px; padding: 0 20px; font-size: 14px; }
+
+    .shade::before,
+    .hero[data-rtl='true'] .shade::before {
+        background: linear-gradient(180deg, rgba(5, 8, 15, .85) 0%, rgba(5, 8, 15, .7) 45%, rgba(5, 8, 15, .35) 62%, rgba(5, 8, 15, .9) 100%);
+    }
+
+    .controls { bottom: 30px; }
+    .controlsRow { gap: 16px; }
+    .arrow { width: 46px; height: 46px; }
+    .progress { flex: 1 1 auto; }
+    .countNow { font-size: 26px; }
+
+    .p2, .p3, .p4, .p5 { left: calc(var(--edge) + var(--i) * (var(--cw) + var(--gap))); }
+    .p6 { left: calc(var(--edge) + 4 * (var(--cw) + var(--gap))); }
+    .hero[data-rtl='true'] .p2, .hero[data-rtl='true'] .p3,
+    .hero[data-rtl='true'] .p4, .hero[data-rtl='true'] .p5 {
+        left: calc(100% - var(--edge) - var(--i) * (var(--cw) + var(--gap)) - var(--cw));
+    }
+    .hero[data-rtl='true'] .p6 { left: calc(100% - var(--edge) - 4 * (var(--cw) + var(--gap)) - var(--cw)); }
+
+    .cardLabel { left: 10px; right: 10px; bottom: 10px; }
+    .cardLabel small { display: none; }
+}
+
+@media (max-width: 860px) and (max-height: 760px) {
+    .text { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero { --t: 10ms; }
+    .p1 .img { animation: none; }
+}
