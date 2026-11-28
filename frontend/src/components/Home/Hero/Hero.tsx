@@ -96,6 +96,8 @@ const Hero = ({ initialSlides = [] }: HeroProps) => {
     const [under, setUnder] = useState<number | null>(null);
     // Slides that must jump (hidden) from full-size to a card slot instead of visibly shrinking.
     const [snapping, setSnapping] = useState<number[]>([]);
+    // Slides whose image failed once; they retry with a cache-busting URL.
+    const [retried, setRetried] = useState<number[]>([]);
     const touchX = useRef<number | null>(null);
 
     const n = slides.length;
@@ -254,14 +256,19 @@ const Hero = ({ initialSlides = [] }: HeroProps) => {
                         >
                             {s.image && (
                                 <Image
-                                    src={s.image}
+                                    src={retried.includes(i) ? `${s.image}${s.image.includes('?') ? '&' : '?'}retry=1` : s.image}
                                     alt=""
                                     fill
                                     draggable={false}
                                     className={styles.img}
                                     sizes="100vw"
                                     priority={i === 0}
-                                    unoptimized={s.image.startsWith('/assets/')}
+                                    // Served straight from the API: the on-the-fly optimizer on shared
+                                    // hosting timed out on these large images, leaving the hero blank.
+                                    unoptimized
+                                    onError={() => {
+                                        if (!retried.includes(i)) setRetried((r) => [...r, i]);
+                                    }}
                                 />
                             )}
                             <span className={styles.shade} />
