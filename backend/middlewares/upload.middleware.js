@@ -3,7 +3,11 @@ const path = require('path');
 const fs = require('fs');
 
 // Ensure upload directory exists
-const uploadDir = path.join(__dirname, '../uploads');
+// UPLOAD_DIR keeps uploads OUTSIDE the deploy folder (Hostinger makes a new folder on every
+// redeploy, which wiped admin-uploaded images). Falls back to backend/uploads locally.
+const uploadDir = process.env.UPLOAD_DIR
+    ? path.resolve(process.env.UPLOAD_DIR)
+    : path.join(__dirname, '../uploads');
 if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
 }
