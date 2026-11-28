@@ -154,8 +154,13 @@ app.use(['/uploads', '/product_images'], (req, res, next) => {
     res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     next();
 });
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-app.use('/product_images', express.static(path.join(__dirname, 'uploads')));
+// Persistent upload folder first (UPLOAD_DIR), then the images bundled in the repo.
+const bundledUploads = path.join(__dirname, 'uploads');
+const uploadDirs = [process.env.UPLOAD_DIR && path.resolve(process.env.UPLOAD_DIR), bundledUploads].filter(Boolean);
+uploadDirs.forEach((dir) => {
+    app.use('/uploads', express.static(dir));
+    app.use('/product_images', express.static(dir));
+});
 
 // Dev logging middleware
 if (process.env.NODE_ENV === 'development') {
