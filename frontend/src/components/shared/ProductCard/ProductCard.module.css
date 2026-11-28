@@ -537,3 +537,7 @@
     display: grid;
     place-items: center;
 }
+
+/* ----- compact corners ----- */
+.productCard { border-radius: 10px; }
+.cartBtn { border-radius: 8px; }

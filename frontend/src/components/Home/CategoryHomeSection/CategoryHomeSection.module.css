@@ -584,13 +584,13 @@
 
 /* ----- whole cards only: slider width is split evenly, so no card is cut at the edge ----- */
 .promoColumn {
-    margin-inline-end: 14px;
+    margin-inline-end: 6px;
 }
 
 .productWrapper {
     flex: 0 0 20%;            /* 5 cards on large screens */
     width: auto;
-    padding-inline-end: 12px;
+    padding-inline-end: 6px;
 }
 
 .productWrapper > * {
@@ -611,6 +611,11 @@
 }
 
 @media (max-width: 576px) {
-    .promoColumn { margin-inline-end: 8px; }
-    .productWrapper { flex-basis: 50%; width: 50%; padding-inline-end: 8px; }
+    .promoColumn { margin-inline-end: 6px; }
+    .productWrapper { flex-basis: 50%; width: 50%; padding-inline-end: 6px; }
+}
+
+/* ----- compact corners (section panel) ----- */
+@media (min-width: 769px) {
+    .container { border-radius: 14px; }
 }

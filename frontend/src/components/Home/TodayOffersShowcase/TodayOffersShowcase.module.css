@@ -420,3 +420,9 @@
     }
 }
 
+
+/* ----- compact corners ----- */
+.card { border-radius: 10px; }
+.stage { border-radius: 8px; }
+.priceTab { border-radius: 0 0 8px 8px; }
+.cta { border-radius: 8px; }

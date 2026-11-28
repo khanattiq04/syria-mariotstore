@@ -241,3 +241,9 @@
         display: none;
     }
 }
+
+/* ----- compact corners ----- */
+.cardContainer,
+.bannerContainer,
+.productCard { border-radius: 10px; }
+.productCard { margin-inline-end: 0; }

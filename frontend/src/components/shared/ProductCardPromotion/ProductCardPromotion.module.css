@@ -1067,3 +1067,16 @@
         width: 38px;
     }
 }
+
+/* ----- compact corners ----- */
+.card { border-radius: 10px; }
+.imageContainer,
+.imageTrack { border-radius: 8px; }
+.cartBtn,
+.whatsappBtn { border-radius: 8px; }
+
+@media (max-width: 768px) {
+    .card { border-radius: 10px; }
+    .cartBtn,
+    .whatsappBtn { border-radius: 8px; }
+}
