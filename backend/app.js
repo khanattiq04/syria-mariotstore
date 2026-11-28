@@ -105,6 +105,8 @@ const allowedOrigins = [
     'https://mariotstore.com',
     'https://www.mariotstore.com',
     'https://api.mariotstore.com',
+    'https://syria.mariotstore.com',
+    'https://www.syria.mariotstore.com',
     ...(process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',').map(s => s.trim()) : [])
 ].filter(Boolean);
 

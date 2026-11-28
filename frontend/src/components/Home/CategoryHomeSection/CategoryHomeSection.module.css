@@ -581,3 +581,36 @@
     margin-top: -14px;
     margin-bottom: -22px;
 }
+
+/* ----- whole cards only: slider width is split evenly, so no card is cut at the edge ----- */
+.promoColumn {
+    margin-inline-end: 14px;
+}
+
+.productWrapper {
+    flex: 0 0 20%;            /* 5 cards on large screens */
+    width: auto;
+    padding-inline-end: 12px;
+}
+
+.productWrapper > * {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 1500px) {
+    .productWrapper { flex-basis: 25%; }       /* 4 cards */
+}
+
+@media (max-width: 1150px) {
+    .productWrapper { flex-basis: 33.3333%; }  /* 3 cards */
+}
+
+@media (max-width: 900px) {
+    .productWrapper { flex-basis: 50%; }       /* 2 cards */
+}
+
+@media (max-width: 576px) {
+    .promoColumn { margin-inline-end: 8px; }
+    .productWrapper { flex-basis: 50%; width: 50%; padding-inline-end: 8px; }
+}
