@@ -82,7 +82,10 @@ interface HeroProps {
     initialSlides?: any[];
 }
 
-const Hero = ({ initialSlides = [] }: HeroProps) => {
+// Stable empty default: a fresh `[]` on every render re-ran the CMS fetch effect forever.
+const NO_SLIDES: any[] = [];
+
+const Hero = ({ initialSlides = NO_SLIDES }: HeroProps) => {
     const locale = useLocale();
     const isRtl = locale === 'ar';
 
@@ -103,11 +106,16 @@ const Hero = ({ initialSlides = [] }: HeroProps) => {
     const n = slides.length;
 
     /* ---------- CMS fallback fetch (same as before) ---------- */
+    const fetchedFor = useRef<string | null>(null);
     useEffect(() => {
         if (initialSlides.length > 0) return;
+        // Fetch once per locale only — never on every re-render.
+        if (fetchedFor.current === locale) return;
+        fetchedFor.current = locale;
         const fetchCMS = async () => {
             try {
                 const res = await fetch(`${API_BASE_URL}/cms/homepage`);
+                if (!res.ok) return;
                 const data = await res.json();
                 const heroData = data?.success && Array.isArray(data.data?.hero) ? data.data.hero : [];
                 if (heroData.length > 0) {
@@ -129,7 +137,7 @@ const Hero = ({ initialSlides = [] }: HeroProps) => {
             }
         };
         fetchCMS();
-    }, [initialSlides, isRtl]);
+    }, [initialSlides, isRtl, locale]);
 
     /* ---------- navigation ---------- */
     const MORPH_MS = 1000;
